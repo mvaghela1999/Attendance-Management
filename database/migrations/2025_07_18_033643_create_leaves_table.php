@@ -1,0 +1,34 @@
+<?php
+
+use App\Models\LeaveType;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('leaves', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('employee_id')->constrained()->onDelete('cascade');
+            $table->enum('leave_type', ['free', 'paid']);
+            $table->text('reason')->nullable();
+            $table->date('request_date')->nullable();
+            $table->foreignId('leave_approved_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+             $table->boolean('is_read')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('leaves');
+    }
+};
